@@ -1,4 +1,4 @@
-#implementation of 1 player tic tac toe game (You are O, Computer is X)
+
 '''We Will Make Board using dictionary in which keys will be the location i.e 7,8,9... and values will be X or O or empty space and we will fill after player makes a move'''
 
 theBoard = {'7': ' ' , '8': ' ' , '9': ' ' ,
@@ -24,15 +24,15 @@ def printBoard(board):
 def computerMove(board):
     '''A simple computer player that finds the first available spot to place an 'X'.'''
     for key in board_Keys:
-        # Check if the spot is empty
+
         if board[key] == ' ':
             board[key] = 'X'
-            return True # Move made successfully
-    return False # Should only happen if the board is full
+            return True 
+    return False 
 
-# --- Main Game Logic ---
+
 def game():
-    # Only you play 'O', the computer plays 'X'
+
     turn = 'O' 
     count = 0
     gameOver = False
@@ -40,11 +40,10 @@ def game():
     for i in range(10):
         printBoard(theBoard)
         
-        # Check for game over *before* a new move is made in the loop
+
         if gameOver:
             break
 
-        # Player's Turn (O)
         if turn == 'O':
             print("It's your turn " + turn + ". Move to which place?")
             
@@ -59,13 +58,13 @@ def game():
                 else:
                     print("Invalid input. Please enter a number from 1 to 9.")
             
-        # Computer's Turn (X)
+
         elif turn == 'X':
             print("Computer is thinking...")
-            computerMove(theBoard) # The computer makes its move
+            computerMove(theBoard) 
             count += 1
         
-        # --- Win/Tie Check ---
+
         if count >= 5:
             if (theBoard['7'] == theBoard['8'] == theBoard['9'] != ' ' or
                 theBoard['4'] == theBoard['5'] == theBoard['6'] != ' ' or
@@ -89,7 +88,7 @@ def game():
             gameOver = True
             break
             
-        # Change player after every valid move (if game is not over)
+        # Change player
         if turn == 'X':
             turn = 'O'
         else:
